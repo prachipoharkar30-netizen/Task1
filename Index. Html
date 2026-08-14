@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translation Tool</title>
+</head>
+
+<body>
+
+    <h1>Language Translation Tool</h1>
+
+    <label>Enter Text:</label>
+    <br><br>
+
+    <textarea id="text" rows="6" cols="50"
+        placeholder="Type your text here..."></textarea>
+
+    <br><br>
+
+    <label>Source Language:</label>
+
+    <select id="source">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="mr">Marathi</option>
+    </select>
+
+    <br><br>
+
+    <label>Target Language:</label>
+
+    <select id="target">
+        <option value="mr">Marathi</option>
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+    </select>
+
+    <br><br>
+
+    <!-- Translate button -->
+    <button onclick="translateText()">Translate</button>
+
+    <h3>Translated Text:</h3>
+
+    <textarea id="output" rows="6" cols="50"
+        placeholder="Translation will appear here..."></textarea>
+
+
+    <script>
+
+        async function translateText() {
+
+            let text = document.getElementById("text").value;
+            let source = document.getElementById("source").value;
+            let target = document.getElementById("target").value;
+            let output = document.getElementById("output");
+
+            if (text.trim() === "") {
+                output.value = "Please enter some text.";
+                return;
+            }
+
+            output.value = "Translating...";
+
+            try {
+
+                let url =
+                    "https://api.mymemory.translated.net/get?q=" +
+                    encodeURIComponent(text) +
+                    "&langpair=" + source + "|" + target;
+
+                let response = await fetch(url);
+
+                let data = await response.json();
+
+                output.value = data.responseData.translatedText;
+
+            } catch (error) {
+
+                output.value = "Translation failed. Please check your internet connection.";
+
+                console.log(error);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
